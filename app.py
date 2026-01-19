@@ -203,9 +203,11 @@ if __name__ == '__main__':
     print("\n💡 Press Ctrl+C to stop\n")
     
     # IMPORTANT FIX: disable Flask reloader + debug
+    port = int(os.environ.get("PORT", 5000))  # Required for Railway
+
     app.run(
         debug=False,
         use_reloader=False,
         host='0.0.0.0',
-        port=5000
+        port=port
     )
