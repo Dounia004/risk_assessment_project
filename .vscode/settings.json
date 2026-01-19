@@ -1,0 +1,7 @@
+{
+    "cursor.general.model": "claude-3.5-sonnet",
+    "files.exclude": {
+        "**/chroma_db": true,
+        "**/__pycache__": true
+    }
+}
