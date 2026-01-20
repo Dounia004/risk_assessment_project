@@ -1,0 +1,16 @@
+# Nixpacks configuration for Railway deployment
+# Provides additional build resources for ML dependencies
+
+[phases.setup]
+nixPkgs = ["python311", "gcc", "stdenv.cc.cc.lib"]
+
+[phases.build]
+cmds = ["pip install --upgrade pip", "pip install --no-cache-dir -r requirements.txt"]
+
+[start]
+cmd = "gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 1"
+
+[variables]
+NIXPACKS_PYTHON_VERSION = "3.11"
+# Reduce memory usage for sentence-transformers
+TOKENIZERS_PARALLELISM = "false"
